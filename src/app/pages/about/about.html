@@ -1,0 +1,73 @@
+<section class="about">
+  <div class="about__container">
+    <app-section-header
+      title="About Me"
+      subtitle="Get to know me and my technical expertise"
+    />
+
+    <div class="about__content">
+      <div class="about__info">
+        <div class="about__terminal">
+          <div class="about__terminal-header">
+            <div class="about__terminal-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="about__terminal-title">about-aman.ts</span>
+          </div>
+          <div class="about__terminal-body">
+            <div class="about__terminal-line">
+              <span class="keyword">const</span>
+              <span class="variable"> developer</span>
+              <span class="operator"> = </span>
+              <span class="bracket">{{ '{' }}</span>
+            </div>
+            <div class="about__terminal-line indent">
+              <span class="property">name</span><span class="operator">:</span>
+              <span class="string"> 'Aman Kumar'</span><span class="operator">,</span>
+            </div>
+            <div class="about__terminal-line indent">
+              <span class="property">title</span><span class="operator">:</span>
+              <span class="string"> 'Full-Stack Developer'</span><span class="operator">,</span>
+            </div>
+            <div class="about__terminal-line indent">
+              <span class="property">location</span><span class="operator">:</span>
+              <span class="string"> 'Pune, India'</span><span class="operator">,</span>
+            </div>
+            <div class="about__terminal-line indent">
+              <span class="property">focus</span><span class="operator">:</span>
+              <span class="string"> ['Cloud', 'AI/ML', 'Web Apps']</span><span class="operator">,</span>
+            </div>
+            <div class="about__terminal-line">
+              <span class="bracket">{{ '}' }}</span><span class="operator">;</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="about__summary">{{ summary() }}</p>
+      </div>
+    </div>
+
+    <div class="skills">
+      <h3 class="skills__title">Tech Stack</h3>
+      <div class="skills__grid">
+        @for (category of skills(); track category.category; let i = $index) {
+          <div
+            class="skills__category"
+            [class.visible]="isCategoryVisible(i)"
+            [attr.data-index]="i"
+            [style.animation-delay]="i * 100 + 'ms'"
+          >
+            <h4 class="skills__category-name">{{ category.category }}</h4>
+            <div class="skills__tags">
+              @for (skill of category.skills; track skill.name) {
+                <span class="skills__tag">{{ skill.name }}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

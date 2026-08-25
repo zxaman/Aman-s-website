@@ -1,0 +1,45 @@
+<section class="projects">
+  <div class="projects__container">
+    <app-section-header
+      title="Projects"
+      subtitle="Featured work I've built for clients and personal growth"
+    />
+
+    <div class="projects__grid">
+      @for (project of projects(); track project.title; let i = $index) {
+        <div
+          class="project-card"
+          [class.visible]="isVisible(i)"
+          [attr.data-index]="i"
+          [style.animation-delay]="i * 100 + 'ms'"
+        >
+          <div class="project-card__number">{{ (i + 1).toString().padStart(2, '0') }}</div>
+          <div class="project-card__content">
+            <h3 class="project-card__title">{{ project.title }}</h3>
+            <p class="project-card__description">{{ project.description }}</p>
+            <div class="project-card__tech">
+              @for (tech of project.techStack; track tech) {
+                <span class="project-card__tech-tag">{{ tech }}</span>
+              }
+            </div>
+            <a
+              [href]="project.link"
+              target="_blank"
+              rel="noopener"
+              class="project-card__link"
+            >
+              <span>{{ getLinkIcon(project.linkType) }}</span>
+              <span>{{ getLinkLabel(project.linkType) }}</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </div>
+          <div class="project-card__glow"></div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

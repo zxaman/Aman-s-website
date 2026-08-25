@@ -1,0 +1,45 @@
+<section class="experience">
+  <div class="experience__container">
+    <app-section-header
+      title="Experience"
+      subtitle="My professional journey and contributions"
+    />
+
+    <div class="timeline">
+      <div class="timeline__line"></div>
+
+      @for (exp of experiences(); track exp.company; let i = $index) {
+        <div
+          class="timeline__item"
+          [class.visible]="isVisible(i)"
+          [attr.data-index]="i"
+          [class.left]="i % 2 === 0"
+          [class.right]="i % 2 !== 0"
+        >
+          <div class="timeline__dot"></div>
+          <div class="timeline__card">
+            <div class="timeline__header">
+              <h3 class="timeline__company">{{ exp.company }}</h3>
+              <span class="timeline__duration">{{ exp.duration }}</span>
+            </div>
+            <div class="timeline__meta">
+              <span class="timeline__role">{{ exp.role }}</span>
+              <span class="timeline__location">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                {{ exp.location }}
+              </span>
+            </div>
+            <ul class="timeline__highlights">
+              @for (highlight of exp.highlights; track highlight) {
+                <li>{{ highlight }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

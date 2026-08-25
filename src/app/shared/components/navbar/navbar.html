@@ -1,0 +1,53 @@
+<nav class="navbar" [class.scrolled]="isScrolled()">
+  <div class="navbar__container">
+    <a class="navbar__logo" routerLink="/">
+      <span class="navbar__logo-bracket">&lt;</span>
+      <span class="navbar__logo-name">AK</span>
+      <span class="navbar__logo-bracket">/&gt;</span>
+    </a>
+
+    <ul class="navbar__links">
+      @for (link of navLinks; track link.route) {
+        <li>
+          <a
+            [routerLink]="link.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: link.route === '/' }"
+            class="navbar__link"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <button
+      class="navbar__hamburger"
+      (click)="toggleMobileMenu()"
+      [class.open]="isMobileMenuOpen()"
+      aria-label="Toggle menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="navbar__mobile" [class.open]="isMobileMenuOpen()">
+    <ul class="navbar__mobile-links">
+      @for (link of navLinks; track link.route) {
+        <li>
+          <a
+            [routerLink]="link.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: link.route === '/' }"
+            class="navbar__mobile-link"
+            (click)="closeMobileMenu()"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</nav>

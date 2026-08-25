@@ -1,0 +1,8 @@
+<app-custom-cursor />
+<app-navbar />
+
+<main class="main-content" [@routeAnimation]="prepareRoute(outlet)">
+  <router-outlet #outlet="outlet" />
+</main>
+
+<app-footer />

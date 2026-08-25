@@ -1,0 +1,287 @@
+$bg: #0D0D0D;
+$cyan: #00F5FF;
+$text: #E0E0E0;
+$text-muted: #888;
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+
+  &__particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  &__particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: rgba($cyan, 0.3);
+    border-radius: 50%;
+    animation: float 15s infinite;
+    animation-delay: calc(var(--i) * -0.75s);
+    left: calc(var(--i) * 5%);
+    top: calc(var(--i) * 5%);
+
+    &:nth-child(even) {
+      width: 2px;
+      height: 2px;
+      background: rgba($cyan, 0.15);
+    }
+  }
+
+  &__content {
+    text-align: center;
+    z-index: 1;
+    animation: heroFadeIn 1s ease-out;
+  }
+
+  &__greeting {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  &__wave {
+    font-size: 2rem;
+    animation: wave 2.5s ease-in-out infinite;
+    display: inline-block;
+    transform-origin: 70% 70%;
+  }
+
+  &__hello {
+    font-size: 1.2rem;
+    color: $text-muted;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  &__name {
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+
+    @media (max-width: 768px) {
+      font-size: 3rem;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 2.5rem;
+    }
+  }
+
+  &__first-name {
+    color: $text;
+    display: block;
+  }
+
+  &__last-name {
+    color: $cyan;
+    display: block;
+    text-shadow: 0 0 30px rgba($cyan, 0.3);
+  }
+
+  &__role {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Courier New', monospace;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    min-height: 2rem;
+
+    @media (max-width: 768px) {
+      font-size: 1rem;
+    }
+  }
+
+  &__role-prefix {
+    color: $cyan;
+  }
+
+  &__role-text {
+    color: $text;
+  }
+
+  &__cursor {
+    color: $cyan;
+    animation: blink 0.8s infinite;
+    margin-left: 2px;
+  }
+
+  &__tagline {
+    color: $text-muted;
+    font-size: 1.05rem;
+    margin-bottom: 2.5rem;
+    letter-spacing: 1px;
+  }
+
+  &__cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    &--primary {
+      background: $cyan;
+      color: $bg;
+      box-shadow: 0 0 20px rgba($cyan, 0.3);
+
+      &:hover {
+        background: lighten($cyan, 10%);
+        box-shadow: 0 0 30px rgba($cyan, 0.5);
+        transform: translateY(-2px);
+      }
+    }
+
+    &--secondary {
+      border: 2px solid $cyan;
+      color: $cyan;
+      background: transparent;
+
+      &:hover {
+        background: rgba($cyan, 0.1);
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  &__socials {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+
+  &__social-link {
+    color: $text-muted;
+    transition: all 0.3s ease;
+    padding: 0.5rem;
+
+    &:hover {
+      color: $cyan;
+      transform: translateY(-3px);
+      filter: drop-shadow(0 0 8px rgba($cyan, 0.5));
+    }
+  }
+
+  &__scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeInUp 1s ease-out 1.5s both;
+
+    span {
+      color: $text-muted;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+  }
+
+  &__scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, $cyan, transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-100vh) translateX(50px);
+  }
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+  60%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes scrollLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  50.01% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}

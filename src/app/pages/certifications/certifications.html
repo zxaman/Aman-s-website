@@ -1,0 +1,38 @@
+<section class="certifications">
+  <div class="certifications__container">
+    <app-section-header
+      title="Certifications"
+      subtitle="Industry-recognized badges and certifications"
+    />
+
+    <div class="certifications__grid">
+      @for (cert of certifications(); track cert.title; let i = $index) {
+        <a
+          [href]="cert.link"
+          target="_blank"
+          rel="noopener"
+          class="cert-card"
+          [class.visible]="isVisible(i)"
+          [attr.data-index]="i"
+          [style.animation-delay]="i * 150 + 'ms'"
+        >
+          <div class="cert-card__icon">
+            <span class="cert-card__emoji">{{ getIssuerIcon(cert.issuer) }}</span>
+          </div>
+          <div class="cert-card__content">
+            <h3 class="cert-card__title">{{ cert.title }}</h3>
+            <span class="cert-card__issuer">{{ cert.issuer }}</span>
+          </div>
+          <div class="cert-card__arrow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </div>
+          <div class="cert-card__shine"></div>
+        </a>
+      }
+    </div>
+  </div>
+</section>

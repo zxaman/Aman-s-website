@@ -1,0 +1,192 @@
+$bg: #0D0D0D;
+$cyan: #00F5FF;
+$text: #E0E0E0;
+$text-muted: #888;
+
+.experience {
+  min-height: 100vh;
+  padding: 8rem 2rem 4rem;
+
+  &__container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+}
+
+.timeline {
+  position: relative;
+  padding: 2rem 0;
+
+  &__line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, $cyan, transparent);
+    transform: translateX(-50%);
+
+    @media (max-width: 768px) {
+      left: 20px;
+    }
+  }
+
+  &__item {
+    position: relative;
+    width: 50%;
+    padding: 0 3rem 3rem;
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.6s ease;
+
+    &.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    &.left {
+      left: 0;
+      padding-right: 3rem;
+
+      .timeline__card {
+        margin-right: 1rem;
+      }
+    }
+
+    &.right {
+      left: 50%;
+      padding-left: 3rem;
+      transform: translateX(50px);
+
+      &.visible {
+        transform: translateX(0);
+      }
+
+      .timeline__card {
+        margin-left: 1rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      width: 100%;
+      left: 0 !important;
+      padding-left: 3.5rem !important;
+      padding-right: 1rem !important;
+      transform: translateX(-30px);
+
+      &.visible {
+        transform: translateX(0);
+      }
+
+      .timeline__card {
+        margin: 0 !important;
+      }
+    }
+  }
+
+  &__dot {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: $bg;
+    border: 3px solid $cyan;
+    border-radius: 50%;
+    top: 0;
+    box-shadow: 0 0 10px rgba($cyan, 0.5);
+    z-index: 1;
+
+    .left & {
+      right: -8px;
+    }
+
+    .right & {
+      left: -8px;
+    }
+
+    @media (max-width: 768px) {
+      left: -27px !important;
+      right: auto !important;
+    }
+  }
+
+  &__card {
+    background: lighten($bg, 4%);
+    border: 1px solid rgba($text-muted, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: rgba($cyan, 0.3);
+      box-shadow: 0 5px 20px rgba($cyan, 0.1);
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__company {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $text;
+  }
+
+  &__duration {
+    color: $cyan;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: rgba($cyan, 0.1);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  &__meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  &__role {
+    color: $cyan;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  &__location {
+    color: $text-muted;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  &__highlights {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      color: $text-muted;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      padding: 0.4rem 0;
+      padding-left: 1.25rem;
+      position: relative;
+
+      &::before {
+        content: '▹';
+        position: absolute;
+        left: 0;
+        color: $cyan;
+      }
+    }
+  }
+}

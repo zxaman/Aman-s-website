@@ -1,0 +1,40 @@
+$cyan: #00F5FF;
+$text: #E0E0E0;
+$text-muted: #888;
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+
+  &__title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: $text;
+    margin-bottom: 0.5rem;
+
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
+  }
+
+  &__accent {
+    color: $cyan;
+    font-family: 'Courier New', monospace;
+  }
+
+  &__subtitle {
+    color: $text-muted;
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  &__line {
+    width: 60px;
+    height: 3px;
+    background: $cyan;
+    margin: 1rem auto 0;
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba($cyan, 0.5);
+  }
+}

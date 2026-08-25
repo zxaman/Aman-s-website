@@ -1,0 +1,135 @@
+$bg: #0D0D0D;
+$cyan: #00F5FF;
+$text: #E0E0E0;
+$text-muted: #888;
+
+.projects {
+  min-height: 100vh;
+  padding: 8rem 2rem 4rem;
+
+  &__container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.project-card {
+  position: relative;
+  background: lighten($bg, 4%);
+  border: 1px solid rgba($text-muted, 0.1);
+  border-radius: 16px;
+  padding: 2rem;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.6s ease;
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &:hover {
+    border-color: rgba($cyan, 0.4);
+    transform: translateY(-5px);
+
+    .project-card__glow {
+      opacity: 1;
+    }
+
+    .project-card__number {
+      color: $cyan;
+      text-shadow: 0 0 20px rgba($cyan, 0.3);
+    }
+  }
+
+  &__glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba($cyan, 0.03) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+
+  &__number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba($text-muted, 0.1);
+    font-family: 'Courier New', monospace;
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    transition: all 0.3s ease;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: $text;
+    margin-bottom: 0.75rem;
+    padding-right: 3rem;
+  }
+
+  &__description {
+    color: $text-muted;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  &__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__tech-tag {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    background: rgba($cyan, 0.08);
+    color: $cyan;
+    border: 1px solid rgba($cyan, 0.15);
+    font-family: 'Courier New', monospace;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: $cyan;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba($cyan, 0.3);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba($cyan, 0.1);
+      border-color: $cyan;
+      transform: translateX(5px);
+    }
+  }
+}

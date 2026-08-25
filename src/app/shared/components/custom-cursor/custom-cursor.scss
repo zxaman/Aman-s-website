@@ -1,0 +1,51 @@
+$cyan: #00F5FF;
+
+@media (pointer: fine) {
+  .cursor-dot,
+  .cursor-ring {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    &.visible {
+      opacity: 1;
+    }
+  }
+
+  .cursor-dot {
+    width: 8px;
+    height: 8px;
+    background: $cyan;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px rgba($cyan, 0.5);
+
+    &.pointer {
+      transform: translate(-50%, -50%) scale(0.5);
+    }
+  }
+
+  .cursor-ring {
+    width: 35px;
+    height: 35px;
+    border: 2px solid rgba($cyan, 0.5);
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease-out, opacity 0.3s ease;
+
+    &.pointer {
+      width: 50px;
+      height: 50px;
+      border-color: $cyan;
+      background: rgba($cyan, 0.1);
+    }
+  }
+}
+
+@media (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}
